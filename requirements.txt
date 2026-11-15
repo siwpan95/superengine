@@ -30,3 +30,6 @@
 #             WORLDBUILDER_SRC / ANENGINE_SRC / TDWORLD_SRC 指向各自根目录。
 #             解析逻辑见 superengine/_locate.py（唯一处理路径的地方）。
 -e .
+
+# allin-r6-local (2026-11-15) 运行时注入的内部模块声明
+# r6-local: cordis
