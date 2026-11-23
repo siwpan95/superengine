@@ -1,5 +1,11 @@
 # superengine —— 基于 cordis 的三仓「超级引擎」组合仓
 
+#A production PCG pipeline separates generation, validation and presentation.
+
+> 出处：vgsources.com《Generative AI vs. Traditional Procedural Generation in Games》
+> （2026-11-23 调研）。本仓对应 **validation** 层：契约版本校验 / fiber 装配 /
+> 门禁 / 实现热替换；generation 在 worldbuilder，presentation 在 3dworld。
+
 ## 仓库角色定位（投资组合分级 ①）
 
 > 本仓在 siwpan 投资组合（根目录记作 `/projects/repos`，共 133 仓）中定级为 **① 核心推进**，领域 **游戏引擎/框架**，定位 **引擎平台层**。
