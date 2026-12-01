@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 NAME = 'superengine'
-VERSION = '0.1.0'
+VERSION = '0.1.1'
 VERSION_SOURCE = 'pyproject.toml [project].version'
 ENTRY = 'superengine.cli.boot:main (console script, 2026-12-01)'
 HAS_SELFCHECK = True

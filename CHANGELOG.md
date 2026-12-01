@@ -10,9 +10,9 @@
 >
 > 判定规则与两套计数器的区分见 [`docs/release/版本策略.md`](docs/release/版本策略.md)。
 
-## [Unreleased]
+## [0.1.1] - 2026-12-01
 
-### Added / Fixed（2026-12-01 整体打包，见 docs/release/整体打包实录_2026-12-01.md）
+### Added / Fixed（整体打包，全程见 docs/release/整体打包实录_2026-12-01.md）
 
 - **Added**：`[project.scripts]` console script `superengine = superengine.cli.boot:main`
   （wheel 形态的产品入口；此前装完无任何命令）。
