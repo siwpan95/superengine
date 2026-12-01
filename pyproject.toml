@@ -22,5 +22,12 @@ dependencies = [
   "pyglet==2.1.16",
 ]
 
+# wheel 整体打包形态的入口（2026-12-01）：headless 装配验证是唯一能从本仓自身
+# 事实推导的通用入口（根 cli.py 的 selfcheck/launch 依赖源码树，不进 wheel）。
+# ⚠ 本表必须放在 [project] 表之外（TOML 表头会切断前面的键值归属）——
+#   首次添加时插进 dependencies 之前，pip 报 "Failed to build ... getting requirements"。
+[project.scripts]
+superengine = "superengine.cli.boot:main"
+
 [tool.setuptools]
 packages = ["superengine", "superengine.contracts", "superengine.bridges", "superengine.cli"]

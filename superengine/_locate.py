@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 import importlib
+import importlib.util
 import os
 import sys
 from typing import Optional
@@ -72,17 +73,38 @@ def ensure_cordis():
     )
 
 
+def _installed_root(name: str) -> Optional[str]:
+    """已安装态回退：pip 装上某仓的发行版（wheel）时，从 import 系统反查包位置。
+
+    整体打包（wheel 净室）形态下没有源码目录，环境变量与并排目录都指不到；
+    此时若 ``<pkg>`` 已可导入（dist-info 在 site-packages），把它的父目录当根。
+    """
+    pkg = REPO_PACKAGES[name][0]
+    try:
+        spec = importlib.util.find_spec(pkg)
+    except (ImportError, ValueError):
+        return None
+    if not spec or not spec.submodule_search_locations:
+        return None
+    cand = os.path.dirname(list(spec.submodule_search_locations)[0])
+    return cand if os.path.isdir(os.path.join(cand, pkg)) else None
+
+
 def repo_root(name: str) -> str:
-    """返回某个仓的根目录；找不到就抛 `RepoNotFound`（带可执行修复指令）。"""
+    """返回某个仓的根目录；找不到就抛 `RepoNotFound`（带可执行修复指令）。
+
+    解析优先级：环境变量 ``<REPO>_SRC`` → 并排目录 → **已安装包**（wheel 形态）。
+    """
     if name not in REPO_PACKAGES:
         raise RepoNotFound(f"未知仓名 {name!r}，已知：{sorted(REPO_PACKAGES)}")
     _pkg, env = REPO_PACKAGES[name]
-    for cand in (os.environ.get(env), _sibling(name)):
+    for cand in (os.environ.get(env), _sibling(name), _installed_root(name)):
         if cand and os.path.isdir(os.path.join(cand, _pkg)):
             return os.path.abspath(cand)
     raise RepoNotFound(
         f"找不到仓 {name!r}：设环境变量 {env} 指向该仓根目录，"
-        f"或把它与本仓并排放置（<superengine>/../{name}）。"
+        f"或把它与本仓并排放置（<superengine>/../{name}），"
+        f"或 pip 安装该仓的发行版（wheel 整体打包形态）。"
     )
 
 

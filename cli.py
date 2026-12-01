@@ -12,7 +12,8 @@
 
 来源事实：
     版本 = pyproject.toml [project].version
-    入口 = 无可识别入口
+    入口 = superengine.cli.boot:main（console script，2026-12-01 整体打包新增；
+          生成器 publish_area_cli.py 只补缺不刷新，此行为手工对齐）
     自检 = selfcheck.py
 
 直接运行：`python cli.py [子命令]`
@@ -29,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 NAME = 'superengine'
 VERSION = '0.1.0'
 VERSION_SOURCE = 'pyproject.toml [project].version'
-ENTRY = ''
+ENTRY = 'superengine.cli.boot:main (console script, 2026-12-01)'
 HAS_SELFCHECK = True
 
 

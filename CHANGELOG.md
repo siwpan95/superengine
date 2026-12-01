@@ -12,6 +12,17 @@
 
 ## [Unreleased]
 
+### Added / Fixed（2026-12-01 整体打包，见 docs/release/整体打包实录_2026-12-01.md）
+
+- **Added**：`[project.scripts]` console script `superengine = superengine.cli.boot:main`
+  （wheel 形态的产品入口；此前装完无任何命令）。
+- **Fixed**：`_locate.py` 的 `repo_root()` 增加**已安装包回退**——解析优先级
+  环境变量 → 并排目录 → 已安装包（`importlib.util.find_spec` 反查）。净室纯 pip
+  装四仓 wheel 后零环境变量 `SUPERENGINE_BOOT_OK`（修复前 `WorldbuilderBridge FAILED`）。
+- **踩坑记录**：TOML 表头切断键值归属（[project.scripts] 必须放文件尾）、pip 首参
+  连字符歧义（本地目录一律 `./` 前缀）、Windows venv 下 `site.getsitepackages()[0]`
+  非 site-packages；`configs/` 不随 wheel 为已知边界（wheel 形态须显式 `--config`）。
+
 ### Changed / Added（2026-11-05 汇编，未打新 tag，HEAD 由 `b294a58` 推进）
 
 - **全量回归由 7 模块扩到 8 模块（56 测试函数 / 112 行 `ok:` / `ALL_TESTS_PASSED`）**。

@@ -175,3 +175,9 @@ GitHub 端 `pushed_at` 停在 2026-10-29、无 tag、无 `ci.yml`、Actions `tot
 > **本文档里的数字会漂移**——测试模块数、断言数随质量面改动而变。
 > **以代码为准**：`tests/run_tests.py` 的 `MODULES` 表是测试模块数的唯一权威，
 > `selfcheck.py` 的 `CHECKS` 是自检项数的唯一权威。
+
+## 附：整体打包（wheel 净室装配）路线
+
+2026-12-01 实测打通「四个独立仓各自 wheel → 净室 venv 拼装 → console script 一条命令装配验证」，
+含 `_locate.py` 安装态回退、`[project.scripts]` 入口两处修复与六条踩坑记录。
+全程与判据见 [`整体打包实录_2026-12-01.md`](整体打包实录_2026-12-01.md)。
