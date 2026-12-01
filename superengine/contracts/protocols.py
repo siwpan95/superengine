@@ -28,6 +28,7 @@ __all__ = [
     "RenderSink",
     "DungeonSource",
     "RulesKernel",
+    "EngineCoreSource",
     "CONTRACTS",
 ]
 
@@ -115,6 +116,30 @@ class RulesKernel(Protocol):
     def success_chance(self, skill_level: int) -> int: ...
 
 
+@runtime_checkable
+class EngineCoreSource(Protocol):
+    """引擎核心件接缝（v0.1.2 新增，backroom 底座迁移专用）。
+
+    分两层，都保持**零算法纯转发**（与 terrain_sink/render_sink 同一纪律）：
+    * **headless 直接转发**：``make_machine`` / ``make_bus`` / ``make_aabb`` /
+      ``resolve_axis`` —— FSM、事件总线、物理扫掠、AABB，全部无 GL，CI 可直接断言；
+    * **GL 工厂表**：``gl_factories()`` 返回 ``{名字: 可调用工厂}``（Renderer /
+      EngineApp / 材质 / 场景件……）。构造本表**不开窗、不建 GL 上下文**，
+      真正的 GL 对象延迟到 app 主循环里由工厂创建 —— 门禁③（fiber ACTIVE）
+      依然可在无显示环境断言。
+
+    为什么不在 world3d.core.contracts 里找：那 15 个 Protocol 是**玩法域**
+    （Economy / Loot / Skills...），覆盖不到引擎内核件；本契约是**跨仓接缝**，
+    归本模块管（见模块 docstring「上提而非新建」的边界）。
+    """
+
+    def make_machine(self, *a: Any, **kw) -> Any: ...
+    def make_bus(self, *a: Any, **kw) -> Any: ...
+    def make_aabb(self, *a: Any, **kw) -> Any: ...
+    def resolve_axis(self, *a: Any, **kw) -> Any: ...
+    def gl_factories(self) -> Dict[str, Callable[..., Any]]: ...
+
+
 #: 契约名 → Protocol（供结构校验与文档生成）
 CONTRACTS = {
     "worldspec_source": WorldSpecSource,
@@ -125,4 +150,5 @@ CONTRACTS = {
     "render_sink": RenderSink,
     "dungeon_source": DungeonSource,
     "rules_kernel": RulesKernel,
+    "engine_core_source": EngineCoreSource,
 }

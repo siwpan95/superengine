@@ -11,8 +11,8 @@ from typing import Any, Dict
 
 from ._version import (ContractVersionError, check_all, check_compat,  # noqa: F401
                        parse_interval, parse_version, version_in_interval)
-from .protocols import (CONTRACTS, DungeonSource, GameplayWorld,  # noqa: F401
-                        MapGraphSource, RenderSink, RulesKernel,
+from .protocols import (CONTRACTS, DungeonSource, EngineCoreSource,  # noqa: F401
+                        GameplayWorld, MapGraphSource, RenderSink, RulesKernel,
                         TerrainSink, TerrainSource, WorldSpecSource)
 
 __all__ = [
@@ -29,6 +29,7 @@ __all__ = [
     "RenderSink",
     "DungeonSource",
     "RulesKernel",
+    "EngineCoreSource",
 ]
 
 #: 契约名 → 版本号（**独立版本化**：不跟随任何一仓的发版节奏）
@@ -41,6 +42,7 @@ CONTRACT_VERSIONS: Dict[str, str] = {
     "render_sink": "1.0.0",
     "dungeon_source": "1.0.0",
     "rules_kernel": "1.0.0",
+    "engine_core_source": "1.0.0",
 }
 
 

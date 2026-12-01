@@ -27,6 +27,9 @@ MODULES = [
     # G1：render_sink 此前是 8 个契约里唯一没有端到端断言的（只出现在
     # isinstance 与快照里）。独立成模块，让「G1 已闭环」在输出里可单独判定。
     ('tests.test_render_sink', 'ALL_RENDER_SINK_TESTS_PASSED', 'render_sink 端到端（高程阵列 → 装配 → 网格）'),
+    # v0.1.2：engine_core_source 契约（backroom 底座迁移接缝）——
+    # headless 四件转发行为 + GL 工厂表键集零漂移，全程零窗口。
+    ('tests.test_engine_core', 'ALL_ENGINE_CORE_TESTS_PASSED', 'engine_core_source（headless 转发行为 / GL 工厂表）'),
 ]
 
 

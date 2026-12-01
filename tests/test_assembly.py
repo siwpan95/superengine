@@ -210,6 +210,28 @@ def test_all_registry_contracts_have_a_provider():
     print(f'  ok: 注册表 {len(CONTRACT_VERSIONS)} 个契约均有提供方声明（无孤儿契约）')
 
 
+def test_extra_prefixes_extend_whitelist():
+    """v0.1.2 白名单参数化：默认形态不变，宿主显式追加才放行外部前缀。"""
+    from superengine.assembly import (ALLOWED_ENTRY_PREFIXES, AssemblyError,
+                                      _validate_entry_names)
+    builtin = [{'name': 'superengine.bridges.tdworld_bridge'}]
+    _validate_entry_names(builtin, 'default.yml')          # 默认白名单照常放行
+    foreign = [{'name': 'backroom.bridges.kernel_bridge'}]
+    try:
+        _validate_entry_names(foreign, 'default.yml')
+        assert False, '默认白名单必须拒绝外部前缀'
+    except AssemblyError:
+        pass
+    extended = ALLOWED_ENTRY_PREFIXES + ('backroom.bridges.',)
+    _validate_entry_names(foreign, 'embedded.yml', extended)  # 显式追加后放行
+    try:
+        _validate_entry_names([{'name': 'evil.module'}], 'embedded.yml', extended)
+        assert False, '追加前缀不是全开：白名单外仍必须拒绝'
+    except AssemblyError:
+        pass
+    print('  ok: 白名单参数化（默认不变 / 追加放行 / 追加不等于全开）')
+
+
 def main() -> int:
     tests = [(n, f) for n, f in sorted(globals().items())
              if n.startswith('test_') and callable(f)]
