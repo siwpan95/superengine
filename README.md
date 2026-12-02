@@ -17,7 +17,7 @@
 
 | 仓 | 角色 | 协作方式 |
 |---|---|---|
-| `worldbuilder` | 世界生成（纯 numpy） | 提供 `worldspec_source` / `terrain_source` |
+| `worldbuilder` | 世界生成（纯 numpy） | 提供 `worldspec_source` / `terrain_source` / `visual_baseline` |
 | `an-engine` | 玩法 / 规则内核 | 提供 `gameplay_world` / `mapgraph_source` |
 | `3dworld` | 表现 / 渲染 / 引擎层 | 提供 `terrain_sink` / `render_sink` |
 
@@ -76,7 +76,7 @@ superengine/
 └── _locate.py         # cordis 与三仓路径解析（唯一处理路径的地方）
 configs/cordis.super.yml
 scripts/bootstrap.py   # 一键引导（--check-only / --test）
-tests/                 # 7 个模块：三道门禁 + 流水线 + M3/M4 + 开发循环 + 回归基线
+tests/                 # 10 个模块：装配三道 + 产物两道 + 流水线 + M3/M4 + 开发循环 + 回归基线
 .github/workflows/ci.yml   # Windows / Linux headless / macOS 三平台六闸门
 docs/
 ├── architecture/      # 架构总览 + 3 条 ADR + 已知风险与缓解 + 索引
@@ -86,7 +86,7 @@ docs/
 NOTICE · CHANGELOG.md
 ```
 
-## 三道门禁（治 cordis 已记录的坑）
+## 门禁：装配三道 + 产物两道
 
 | 门禁 | 治什么 |
 |---|---|
@@ -94,6 +94,18 @@ NOTICE · CHANGELOG.md
 | 装配前手工 import | cordis Loader **会吞掉插件构造期异常**（只表现为"服务不就绪"） |
 | 终态断言 ACTIVE | **PENDING 静默**：依赖名拼错不报错、一直等，进程可能静默退出 |
 | 三仓互不引用扫描 | 防止某天有人图省事跨仓 import，让三仓从"可独立发布"退化成"一损俱损" |
+| 视觉基线（v0.1.3） | 前三道治**装配期**静默，管不到"生成器悄悄改了样子"：worldbuilder 改阈值 → 河流少两条 → worldspec 仍合法 → 下游照单收下 → 无人报错 |
+
+视觉基线只比**数据层**（地形/水体/矢量坐标），图例与文字不进哈希——字体栅格化
+跨机器不一致，并进去会让基线换机就全线飘红。它走 `worldbuilder.bridge` 的纯
+numpy 签名路径，无 GL / 无 Pillow / **不需要装配**，CI 上可直接跑：
+
+```bash
+python -m superengine.cli.visual --spec worlds/seed7 --baseline base7.json          # 校验
+python -m superengine.cli.visual --spec worlds/seed7 --baseline base7.json --record  # 显式更新基线
+```
+
+失败时**绝不自动回写基线**：自动回写等于让期望值跟着实现走，门禁就废了。
 
 ## 里程碑
 

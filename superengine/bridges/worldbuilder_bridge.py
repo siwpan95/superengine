@@ -87,6 +87,24 @@ class WorldbuilderBridge(Service):
         """文法命名（怪物 / 宝物 / 地名）。"""
         return self._mod.grammar_names(grammar, n, seed=seed)
 
+    # ---- visual_baseline ----
+    # 这三个方法只转发到 worldbuilder 的**纯 numpy** 签名路径：不建图、
+    # 不需要 Pillow，所以无显示环境也能跑（门禁必须能在 CI 上活下来）。
+    def visual_signature(self, world: dict, *, kind: str = "climate",
+                         cell: Optional[int] = None, **kw) -> dict:
+        """渲染签名 ``{raster, vectors, cell, kind, size}``（raster 是数据层像素哈希）。"""
+        return self._mod.visual_signature(world, kind=kind, cell=cell, **kw)
+
+    def visual_snapshot(self, worlds, *, kind: str = "climate",
+                        cell: Optional[int] = None, **kw) -> Dict[str, dict]:
+        """一批世界 → ``{seed: 签名}``（可直接落成基线 JSON）。"""
+        return self._mod.visual_snapshot(worlds, kind=kind, cell=cell, **kw)
+
+    def visual_diff(self, baseline: Dict[str, dict],
+                    current: Dict[str, dict]) -> List[str]:
+        """比对两份快照，返回人可读差异（空 = 没变）。"""
+        return self._mod.visual_diff(baseline, current)
+
     # ---- 诊断 ----
     def contract_report(self) -> Dict[str, str]:
         """契约版本 → 该仓声明的兼容区间（排障用）。"""

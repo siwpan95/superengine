@@ -13,7 +13,8 @@ from ._version import (ContractVersionError, check_all, check_compat,  # noqa: F
                        parse_interval, parse_version, version_in_interval)
 from .protocols import (CONTRACTS, DungeonSource, EngineCoreSource,  # noqa: F401
                         GameplayWorld, MapGraphSource, RenderSink, RulesKernel,
-                        TerrainSink, TerrainSource, WorldSpecSource)
+                        TerrainSink, TerrainSource, VisualBaselineSource,
+                        WorldSpecSource)
 
 __all__ = [
     "CONTRACT_VERSIONS",
@@ -30,6 +31,7 @@ __all__ = [
     "DungeonSource",
     "RulesKernel",
     "EngineCoreSource",
+    "VisualBaselineSource",
 ]
 
 #: 契约名 → 版本号（**独立版本化**：不跟随任何一仓的发版节奏）
@@ -43,6 +45,7 @@ CONTRACT_VERSIONS: Dict[str, str] = {
     "dungeon_source": "1.0.0",
     "rules_kernel": "1.0.0",
     "engine_core_source": "1.0.0",
+    "visual_baseline": "1.0.0",
 }
 
 

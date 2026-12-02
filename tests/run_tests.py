@@ -30,6 +30,9 @@ MODULES = [
     # v0.1.2：engine_core_source 契约（backroom 底座迁移接缝）——
     # headless 四件转发行为 + GL 工厂表键集零漂移，全程零窗口。
     ('tests.test_engine_core', 'ALL_ENGINE_CORE_TESTS_PASSED', 'engine_core_source（headless 转发行为 / GL 工厂表）'),
+    # 门禁④：视觉基线。前三道门禁治「装配期静默」，这道治「产物悄悄变了样子」——
+    # 走 worldbuilder.bridge 的纯 numpy 签名路径，无 GL / 无 Pillow / 无需装配。
+    ('tests.test_visual_baseline', 'ALL_VISUAL_BASELINE_TESTS_PASSED', '门禁④ 视觉基线（契约 / 目录适配 / 比对语义 / 不自动回写）'),
 ]
 
 

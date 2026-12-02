@@ -29,6 +29,7 @@ __all__ = [
     "DungeonSource",
     "RulesKernel",
     "EngineCoreSource",
+    "VisualBaselineSource",
     "CONTRACTS",
 ]
 
@@ -140,6 +141,31 @@ class EngineCoreSource(Protocol):
     def gl_factories(self) -> Dict[str, Callable[..., Any]]: ...
 
 
+@runtime_checkable
+class VisualBaselineSource(Protocol):
+    """视觉基线接缝（v0.1.3 新增）：把「生成器这次交出来的世界变了没有」变成可判定的。
+
+    为什么归组合仓管而不归表现层：它不是渲染能力，是**验收口径**。
+    三仓流水线里，worldbuilder 每次改算法都可能悄悄改掉地形/水文/路网的样子，
+    而下游 3dworld / an-engine 只会"照单收下"——没有任何东西会报错。本契约把
+    「同一 seed 必须渲染出同一份数据层像素」写成装配期可校验的断言。
+
+    实现方必须做到两点（否则门禁无意义）：
+
+    * ``visual_signature`` 只走**纯 numpy**路径，不建图、不需要 Pillow
+      —— 否则 CI（无 PIL/无 GL）跑不了，门禁形同虚设；
+    * 像素哈希只覆盖**数据层**（地形/水体/矢量坐标），**不得**把图例、文字
+      并进去——字体栅格化跨机器不一致，会让基线每天误报。
+    """
+
+    def visual_signature(self, world: dict, *, kind: str = "climate",
+                         cell: Optional[int] = None, **kw) -> dict: ...
+    def visual_snapshot(self, worlds, *, kind: str = "climate",
+                        cell: Optional[int] = None, **kw) -> Dict[str, dict]: ...
+    def visual_diff(self, baseline: Dict[str, dict],
+                    current: Dict[str, dict]) -> List[str]: ...
+
+
 #: 契约名 → Protocol（供结构校验与文档生成）
 CONTRACTS = {
     "worldspec_source": WorldSpecSource,
@@ -151,4 +177,5 @@ CONTRACTS = {
     "dungeon_source": DungeonSource,
     "rules_kernel": RulesKernel,
     "engine_core_source": EngineCoreSource,
+    "visual_baseline": VisualBaselineSource,
 }

@@ -51,6 +51,8 @@ EXPECTED_CONTRACTS = {
     "dungeon_source": "1.0.0",
     "rules_kernel": "1.0.0",
     "engine_core_source": "1.0.0",
+    # v0.1.3：视觉基线（门禁④）
+    "visual_baseline": "1.0.0",
 }
 
 #: 每个契约 Protocol 的**方法名集合快照**。
@@ -70,6 +72,7 @@ EXPECTED_METHODS = {
     "rules_kernel": {"roll_dice", "roll_d20", "roll_3d6", "success_chance"},
     "engine_core_source": {"make_machine", "make_bus", "make_aabb",
                             "resolve_axis", "gl_factories"},
+    "visual_baseline": {"visual_signature", "visual_snapshot", "visual_diff"},
 }
 
 #: 发行名 → 实际 import 名（PyYAML 是唯一的例外）

@@ -10,6 +10,36 @@
 >
 > 判定规则与两套计数器的区分见 [`docs/release/版本策略.md`](docs/release/版本策略.md)。
 
+## [Unreleased]
+
+> 门禁④：视觉基线（产物门禁）。版本号暂不动（等三仓本轮改动全部落地后统一发版）。
+
+### Added
+
+- **新契约 `visual_baseline`（1.0.0）**：`VisualBaselineSource` 三个方法
+  `visual_signature` / `visual_snapshot` / `visual_diff`。定位是**验收口径**而非渲染能力
+  —— 它回答的是「同一 seed 是否仍渲染出同一份数据层像素」。
+- **`visualgate.py`**：`check_spec` / `record_spec` / `world_from_spec` / `pick_entry`。
+  - 只比数据层：`raster`（像素哈希）与 `vectors`（矢量坐标结构哈希）**分开报**，
+    前者变=配色/分类变了，后者变=河/路/POI 挪了；
+  - 图例与文字**不进哈希**（字体栅格化跨机器不一致，并进去会让基线换机就飘红）；
+  - 单条基线也校验 `_seed`：拿 seed=7 的基线去比 seed=8，差异会被误读成回归；
+  - **失败绝不自动回写基线**，`--record` 必须显式触发。
+- **`bridges/providers.py`**：三仓 `bridge` 模块的取用口。门禁要在不装配 cordis 的
+  前提下拿 worldbuilder，但「只有 `bridges/` 可以 import 三仓」是硬纪律
+  （`test_no_cross_import` 连运行期 `import_bridge` 一起扫），故单独收一个 cordis-free 文件。
+- **`cli/visual.py`**：`python -m superengine.cli.visual --spec <dir> --baseline <json> [--record]`。
+- **`tests/test_visual_baseline.py`**（12 项，已接入 `tests/run_tests.py`）：契约注册、
+  目录适配（`graph`→`roads`）、比对语义、失败不改写基线。
+
+### Changed
+
+- 全量回归由 9 模块扩到 **10 模块**；`tests/test_baseline.py` 的契约快照
+  （`EXPECTED_CONTRACTS` / `EXPECTED_METHODS`）登记 `visual_baseline`——
+  这是仓里既有的「契约形状不得悄悄变」闸门，新增契约必须显式过它。
+- README 与 `docs/quality/门禁标准.md` 的「三道门禁」口径改为「装配三道 + 产物两道」
+  （第四道三仓互不引用此前已存在但标题一直写"三道"）。
+
 ## [0.1.1] - 2026-12-01
 
 ### Added / Fixed（整体打包，全程见 docs/release/整体打包实录_2026-12-01.md）
