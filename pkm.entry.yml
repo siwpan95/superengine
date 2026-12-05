@@ -1,0 +1,25 @@
+# 知识资产声明 —— superengine 仓（P3 实测抽样补声明，2026-12-06）
+# 联邦视图只引用本文件；本仓是这些资产的唯一权威。
+schema: pkm/entry/v0
+repo: superengine
+role: 基于 cordis 的三仓「超级引擎」组合仓（validation 层：契约版本校验 / fiber 装配）
+owner: SIWPAN
+assets:
+  - path: docs/architecture/**
+    kind: spec
+    freshness: 90d
+    expires: never
+  - path: docs/design/**
+    kind: spec
+    freshness: 90d
+    expires: never
+  - path: docs/quality/**
+    kind: fact
+    freshness: 90d
+    expires: never
+  - path: docs/release/**
+    kind: record
+    freshness: 30d
+    expires: on:发版（版本号变更后须重生成）
+knowledge:
+  toolkit: none
